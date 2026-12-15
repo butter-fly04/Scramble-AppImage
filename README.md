@@ -1,23 +1,25 @@
 <div align="center">
 
-# TEMPLATE-AppImage 🐧
+# Scramble-AppImage 🖼️
 
-[![GitHub Downloads](https://img.shields.io/github/downloads/pkgforge-dev/TEMPLATE-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
-[![CI Build Status](https://github.com/pkgforge-dev/TEMPLATE-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
-[![Latest Stable Release](https://img.shields.io/github/v/release/pkgforge-dev/TEMPLATE-AppImage)](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest)
+[![GitHub Downloads](https://img.shields.io/github/downloads/butter-fly04/Scramble-AppImage/total?logo=github&label=GitHub%20Downloads)](https://github.com/butter-fly04/Scramble-AppImage/releases/latest)
+[![CI Build Status](https://github.com/butter-fly04/Scramble-AppImage/actions/workflows/appimage.yml/badge.svg)](https://github.com/butter-fly04/Scramble-AppImage/releases/latest)
+[![Latest Stable Release](https://img.shields.io/github/v/release/butter-fly04/Scramble-AppImage)](https://github.com/butter-fly04/Scramble-AppImage/releases/latest)
 
 <p align="center">
-  <img src="https://github.com/pkgforge-dev.png" width="128" />
+  <img src="https://raw.githubusercontent.com/tobagin/scramble/main/data/icons/hicolor/scalable/apps/io.github.tobagin.scramble.svg" width="128" />
 </p>
 
 
 | Latest Stable Release | Upstream URL |
 | :---: | :---: |
-| [Click here](https://github.com/pkgforge-dev/TEMPLATE-AppImage/releases/latest) | [Click here](https://github.com/pkgforge-dev/Anylinux-AppImages) |
+| [Click here](https://github.com/butter-fly04/Scramble-AppImage/releases/latest) | [Click here](https://github.com/tobagin/scramble) |
 
 </div>
 
 ---
+
+Scramble is a privacy-focused image metadata removal tool. It lets you inspect EXIF, IPTC and XMP metadata and save clean copies of your images without modifying the originals.
 
 AppImage made using [quick-sharun](https://github.com/pkgforge-dev/Anylinux-AppImages/blob/main/useful-tools/quick-sharun.sh), which makes it extremely easy to turn any binary into a portable package reliably without using containers or similar tricks. 
 

@@ -6,24 +6,42 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-# pacman -Syu --noconfirm PACKAGESHERE
+pacman -Syu --noconfirm \
+	base-devel         \
+	blueprint-compiler \
+	desktop-file-utils \
+	gdk-pixbuf2        \
+	gettext            \
+	gexiv2             \
+	git                \
+	glib2              \
+	gtk4               \
+	libadwaita         \
+	libde265           \
+	libheif            \
+	meson              \
+	ninja              \
+	pkgconf            \
+	vala
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
 get-debloated-pkgs --add-common --prefer-nano
 
-# Comment this out if you need an AUR package
-#make-aur-package PACKAGENAME
+echo "Building Scramble from source..."
+echo "---------------------------------------------------------------"
+git clone https://github.com/tobagin/scramble ./Scramble
+(
+	cd ./Scramble
 
-# If the application needs to be manually built that has to be done down here
+	git fetch --tags origin
+	TAG=$(git tag --sort=-v:refname | grep -viE 'rc|alpha|beta|pre' | head -1)
+	git checkout "$TAG"
+	echo "${TAG#v}" > ~/version
 
-# if you also have to make nightly releases check for DEVEL_RELEASE = 1
-#
-# if [ "${DEVEL_RELEASE-}" = 1 ]; then
-# 	nightly build steps
-# else
-# 	regular build steps
-# fi
+	python3 ../patches/build-fixes.py
 
-# Note that when building manually, you want to output the version of the
-# application to a ~/version file and remove VERSION from make-appimage.sh
+	meson setup build --prefix=/usr --buildtype=release
+	meson compile -C build
+	meson install -C build
+)
